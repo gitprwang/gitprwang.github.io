@@ -5,7 +5,13 @@
 <div itemscope itemtype="http://schema.org/Person" class="profile_box">
 
   <div class="author__avatar">
-    <img src="{{ author.avatar }}" class="author__avatar" alt="{{ author.name }}">
+    {% assign avatar_prefix = author.avatar | slice: 0, 2 %}
+    {% if author.avatar contains '://' or avatar_prefix == '//' %}
+      {% assign avatar_url = author.avatar %}
+    {% else %}
+      {% assign avatar_url = author.avatar | relative_url %}
+    {% endif %}
+    <img src="{{ avatar_url }}" class="author__avatar" alt="{{ author.name }}">
   </div>
 
   <div class="author__content">

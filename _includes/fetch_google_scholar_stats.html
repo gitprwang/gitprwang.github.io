@@ -5,7 +5,7 @@
         {% else %}
         var gsDataBaseUrl = 'https://raw.githubusercontent.com/{{ site.repository }}/'
         {% endif %}
-        $.getJSON(gsDataBaseUrl + "google-scholar-stats/gs_data.json", function (data) {
+        function renderScholarData(data) {
             var totalCitation = data['citedby']
             var totalEl = document.getElementById('total_cit');
             if (totalEl) totalEl.innerHTML = totalCitation;
@@ -111,6 +111,40 @@
                 });
                 publicationsContainer.appendChild(ol);
             }
+        }
+
+        function showLoadError() {
+            var container = document.getElementById('publications-list');
+            if (!container) return;
+            container.textContent = 'Publications are temporarily unavailable. ';
+            var link = document.createElement('a');
+            link.href = {{ site.author.googlescholar | jsonify }};
+            link.textContent = 'View publications on Google Scholar';
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            container.appendChild(link);
+        }
+
+        function loadScholarData(url, onFailure, onSuccess) {
+            $.ajax({ url: url, dataType: 'json', timeout: 10000 })
+                .done(function (data) {
+                    if (!data || !data.publications || typeof data.publications !== 'object' || Array.isArray(data.publications)) {
+                        onFailure();
+                        return;
+                    }
+                    renderScholarData(data);
+                    if (onSuccess) onSuccess();
+                })
+                .fail(onFailure);
+        }
+
+        var remoteDataUrl = gsDataBaseUrl + 'google-scholar-stats/gs_data.json';
+        // Show the bundled snapshot first, then refresh it when GitHub is reachable.
+        // A failed refresh leaves the already displayed publications in place.
+        loadScholarData({{ '/assets/data/gs_data.json' | relative_url | jsonify }}, function () {
+            loadScholarData(remoteDataUrl, showLoadError);
+        }, function () {
+            loadScholarData(remoteDataUrl, function () {});
         });
     })
 </script>

@@ -1,3 +1,14 @@
 _site/
 push.sh
 .DS_Store
+server.md
+terminal_proxy.txt
+.vscode/
+.bundle/
+vendor/
+.jekyll-cache/
+.sass-cache/
+.deploy-backups/
+.codex-tmp/
+__pycache__/
+google_scholar_crawler/results/

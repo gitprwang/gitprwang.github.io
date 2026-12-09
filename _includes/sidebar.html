@@ -4,7 +4,13 @@
   {% if page.sidebar %}
     {% for s in page.sidebar %}
       {% if s.image %}
-        <img src= "{{ s.image }}" alt="{% if s.image_alt %}{{ s.image_alt }}{% endif %}">
+        {% assign sidebar_image_prefix = s.image | slice: 0, 2 %}
+        {% if s.image contains '://' or sidebar_image_prefix == '//' %}
+          {% assign sidebar_image_url = s.image %}
+        {% else %}
+          {% assign sidebar_image_url = s.image | relative_url %}
+        {% endif %}
+        <img src="{{ sidebar_image_url }}" alt="{% if s.image_alt %}{{ s.image_alt }}{% endif %}">
       {% endif %}
       {% if s.title %}<h3>{{ s.title }}</h3>{% endif %}
       {% if s.text %}{{ s.text | markdownify }}{% endif %}

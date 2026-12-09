@@ -1,0 +1,3 @@
+# Applied after _config.yml when building the university mirror.
+url: "http://home.ustc.edu.cn"
+baseurl: "/~wx309"

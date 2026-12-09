@@ -1,0 +1,41 @@
+name: Build both sites
+
+on:
+  push:
+    branches: [main, 'codex/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-sites-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler: '2.6.3'
+      - name: Install Jekyll dependencies
+        run: |
+          bundle config set --local path vendor/bundle
+          bundle lock --add-platform x86_64-linux
+          bundle install --jobs 4 --retry 3
+      - name: Test publisher
+        run: python -m unittest discover -s scripts/tests -v
+      - name: Build and validate both targets
+        run: python scripts/build_sites.py
+      - name: Save validated sites
+        uses: actions/upload-artifact@v4
+        with:
+          name: homepage-${{ github.sha }}
+          path: _site/
+          if-no-files-found: error
+          retention-days: 14

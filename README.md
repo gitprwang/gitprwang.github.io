@@ -1,3 +1,14 @@
+## 本项目的维护与发布
+
+王旭的个人主页共用一份 Jekyll 内容，发布到：
+
+- GitHub Pages：<https://gitprwang.github.io/>
+- 中国科大服务器：<http://home.ustc.edu.cn/~wx309/>
+
+日常修改、双站构建、FTP 备份与恢复请见 [维护与发布说明](docs/deployment.md)。
+`server.md` 仅在本机保存连接信息，不进入 Git，也不进入网页产物。
+
+以下保留原主题说明。
 
 <h1 align="center">
 AcadHomepage
