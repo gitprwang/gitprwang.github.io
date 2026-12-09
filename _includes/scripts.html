@@ -1,4 +1,6 @@
 <script src="{{ '/assets/js/main.min.js' | relative_url }}"></script>
 
 {% include analytics.html %}
+{% unless page.publications_source == 'curated' %}
 {% include fetch_google_scholar_stats.html %}
+{% endunless %}

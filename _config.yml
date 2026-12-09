@@ -67,6 +67,7 @@ include:
   - _pages
   - files
 exclude:
+  - 记录.md
   - server.md
   - server.example.md
   - terminal_proxy.txt

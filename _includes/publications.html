@@ -1,0 +1,7 @@
+<div id="publications-list" data-source="curated">
+  <ol>
+    {% for publication in site.data.publications %}
+    <li>{{ publication.citation | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+    {% endfor %}
+  </ol>
+</div>

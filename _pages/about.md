@@ -3,17 +3,11 @@ permalink: /
 title: "Xu's Page"
 excerpt: ""
 author_profile: true
+publications_source: curated
 redirect_from: 
   - /about/
   - /about.html
 ---
-
-{% if site.google_scholar_stats_use_cdn %}
-{% assign gsDataBaseUrl = "https://cdn.jsdelivr.net/gh/" | append: site.repository | append: "@" %}
-{% else %}
-{% assign gsDataBaseUrl = "https://raw.githubusercontent.com/" | append: site.repository | append: "/" %}
-{% endif %}
-{% assign url = gsDataBaseUrl | append: "google-scholar-stats/gs_data_shieldsio.json" %}
 
 <span class='anchor' id='about-me'></span>
 
@@ -35,9 +29,7 @@ I am actively seeking students who are passionate about the following areas: ***
 # 📝 Publications
 <span class='anchor' id='-publications'></span>
 
-<div id="publications-list">
-  <p>Loading publications from Google Scholar...</p>
-</div>
+{% include publications.html %}
 
 <!-- 
 # 🎖 Honors and Awards

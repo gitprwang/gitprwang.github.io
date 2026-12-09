@@ -3,6 +3,7 @@ import argparse
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import re
 import sys
 from urllib.parse import unquote, urlsplit
 
@@ -12,7 +13,7 @@ TARGETS = {
 }
 FORBIDDEN = {'server.md', 'server.example.md', 'terminal_proxy.txt', 'Gemfile',
              'Gemfile.lock', 'README.md', 'AGENTS.md', 'run_server.sh', 'scripts',
-             '.git', '.github', '.vscode', '.codex-tmp', '.deploy-backups'}
+             '.git', '.github', '.vscode', '.codex-tmp', '.deploy-backups', '记录.md'}
 
 
 class Links(HTMLParser):
@@ -33,6 +34,56 @@ class Links(HTMLParser):
             self.canonical = attrs.get('href')
 
 
+class Publications(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.inside = False
+        self.item = None
+        self.strong = None
+        self.citations = []
+        self.emphasis = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'div' and dict(attrs).get('id') == 'publications-list':
+            self.inside = True
+        if self.inside and tag == 'li':
+            self.item = []
+        if self.item is not None and tag == 'strong':
+            self.strong = []
+
+    def handle_data(self, data):
+        if self.item is not None:
+            self.item.append(data)
+        if self.strong is not None:
+            self.strong.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == 'strong' and self.strong is not None:
+            self.emphasis.append(''.join(self.strong))
+            self.strong = None
+        if tag == 'li' and self.item is not None:
+            self.citations.append(' '.join(''.join(self.item).split()))
+            self.item = None
+        if tag == 'div':
+            self.inside = False
+
+
+def validate_publications(html):
+    source = Path(__file__).resolve().parents[1] / '_data/publications.json'
+    citations = [entry['citation'] for entry in json.loads(source.read_text(encoding='utf-8'))]
+    expected = [' '.join(text.replace('**', '').replace('\\*', '*').split()) for text in citations]
+    bold = [text.replace('\\*', '*') for citation in citations for text in re.findall(r'\*\*(.+?)\*\*', citation)]
+    actual = Publications()
+    actual.feed(html)
+    if not expected or actual.citations != expected:
+        raise ValueError('Published citations differ from the curated list in content, count or order')
+    if actual.emphasis != bold:
+        raise ValueError('Publication author emphasis or corresponding-author marks changed')
+    if 'renderScholarData' in html or 'Loading publications from Google Scholar' in html:
+        raise ValueError('Scholar rendering must not overwrite the curated publications')
+    return len(citations)
+
+
 def validate(directory, target):
     directory = Path(directory).resolve()
     origin, baseurl = TARGETS[target]
@@ -42,11 +93,10 @@ def validate(directory, target):
         parts = file.relative_to(directory).parts
         if file.is_symlink() or any(part in FORBIDDEN or part.startswith('.') for part in parts):
             raise ValueError('Private or unsupported output: {}'.format(file))
-    data = json.loads((directory / 'assets/data/gs_data.json').read_text(encoding='utf-8'))
-    if not isinstance(data.get('publications'), dict) or not data['publications']:
-        raise ValueError('Scholar snapshot has no publications')
+    html = (directory / 'index.html').read_text(encoding='utf-8')
+    publication_count = validate_publications(html)
     page = Links()
-    page.feed((directory / 'index.html').read_text(encoding='utf-8'))
+    page.feed(html)
     expected = origin + baseurl + '/'
     if page.canonical != expected:
         raise ValueError('Wrong canonical: {!r}; expected {}'.format(page.canonical, expected))
@@ -73,7 +123,7 @@ def validate(directory, target):
     sitemap = (directory / 'sitemap.xml').read_text(encoding='utf-8')
     if expected not in sitemap:
         raise ValueError('Sitemap does not contain the target URL')
-    print('Validated {}: links, canonical, sitemap, icons, Scholar data, private-file exclusions'.format(target))
+    print('Validated {}: {} curated publications, links, canonical, sitemap, icons, private-file exclusions'.format(target, publication_count))
 
 
 if __name__ == '__main__':

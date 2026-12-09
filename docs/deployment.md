@@ -13,11 +13,14 @@
 - 姓名、单位、邮箱、头像位置：`_config.yml`
 - 导航：`_data/navigation.yml`
 - 图片：`images/`
+- 论文清单：`_data/publications.json`，按数组顺序显示，`citation` 支持 Markdown 加粗
 - 页面结构和论文显示：`_includes/`
 
 站内地址使用 Liquid 的 `relative_url`，例如 `{{ '/images/wx.jpg' | relative_url }}`。完整元数据地址使用 `absolute_url`。这样单位站点的 `/~wx309` 前缀会保留。
 
-论文列表先读同站点 `assets/data/gs_data.json`，再在后台尝试远程最新数据；远程无法加载时保留本地快照。快照来自仓库 `google-scholar-stats` 分支，日期保留在 JSON 的 `updated` 字段；它不是实时统计。需要刷新本地快照时运行 `python scripts/update_scholar_snapshot.py`，检查差异后随页面一起提交并发布。抓取失败不会覆盖原快照。
+当前首页按用户提供的 `记录.md` 清单维护，15 条原始引文保存在 `_data/publications.json`，保留原顺序、作者加粗、通讯作者标记及书目信息。Jekyll 在构建时生成完整列表，无需等待 JavaScript 或网络请求。首页设置 `publications_source: curated`，不会加载 Scholar 列表脚本，也不会被 Scholar 自动覆盖。原始 `记录.md` 保留在本机，并排除出网页产物。
+
+旧的 Scholar 抓取与快照工具仍保留，但不驱动当前首页的论文列表；更新论文应修改 `_data/publications.json` 并重新发布两站。
 
 ## 构建与检查
 
@@ -41,7 +44,7 @@ python scripts/validate_site.py --site _site/ustc --target ustc
 python scripts/deploy_ftp.py --site _site/ustc --dry-run
 ```
 
-工作流会检查两站的导航、资源、canonical、sitemap、图标、论文快照和私密文件排除。FTP 单元测试使用内存模拟，不接触服务器。
+工作流会检查两站的导航、资源、canonical、sitemap、图标、论文清单内容与顺序，以及私密文件排除。FTP 单元测试使用内存模拟，不接触服务器。
 
 ## 发布到两个地址
 

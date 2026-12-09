@@ -1,0 +1,47 @@
+[
+  {
+    "citation": "Zou Y, Zou S, **Wang X\\***, et al. PACE: Progressive Arbitration of Clicks with Evidence for Training-Free GUI Grounding[C]//Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence. 2027: 1-9. [CCF-A, 通讯作者]"
+  },
+  {
+    "citation": "Yao J,Hu J, Zhang Y, Zhou Z, Wang P, Wang B, **Wang X\\***, Wang Y. Timely and Stable Online Forecasting under Delayed Supervision[C]//2027 IEEE 43th International Conference on Data Engineering (ICDE). [CCF-A, 通讯作者]"
+  },
+  {
+    "citation": "Yu X, Niu F, Zhu R, Zhang Y, **Wang X\\***, Wang Y. Improving LLM-Based Recommenders with Conservative Generative Flow Networks[C]//Forty-third International Conference on Machine Learning. [CCF-A, 通讯作者]"
+  },
+  {
+    "citation": "Wang K, **Wang X\\***, Fu Z, et al. CAR: Empowering Agents with Dynamic Tool Synthesis and Global Trajectory Rectification[C]//Findings of the Association for Computational Linguistics: ACL 2026. 2026: 17551-17571. [CCF-A Findings, 通讯作者]"
+  },
+  {
+    "citation": "Wang K, Duan Y, Wu H, Zhao J, Wang K, Zhou Z, Liang Y, **Wang X\\***, Wang Y, Zheng Y, Li X. NuwaDynamics+: A Causality-Aware Generative Framework for Spatio-Temporal Representation Learning[J]. IEEE Transactions on Pattern Analysis and Machine Intelligence, 2026. [CCF-A, IF=18.6, 通讯作者]"
+  },
+  {
+    "citation": "Zhang Y, Sun Z, **Wang X\\***, et al. Time-Frequency Disentanglement Boosted Pre-Training: A Universal Spatio-Temporal Modeling Framework[C]//Proceedings of the Thirty-Fourth International Joint Conference on Artificial Intelligence. 2025: 3660-3669. [CCF-A, 通讯作者]"
+  },
+  {
+    "citation": "Zhang Y, **Wang X\\***, Yu X, et al. DIFFODE: Neural ODE with differentiable hidden state for irregular time series analysis[C]//2025 IEEE 41st International Conference on Data Engineering (ICDE). IEEE, 2025: 1-14. [CCF-A, 通讯作者]"
+  },
+  {
+    "citation": "Zhang Y, **Wang X\\***, Yu X, et al. Do We Really Need GCNs in Traffic Forecasting? A Graph-Less Pure-MLP Architecture[C]//Companion Proceedings of the ACM on Web Conference 2025. 2025: 1529-1533. [CCF-A Short, 通讯作者]"
+  },
+  {
+    "citation": "Zhang Y, **Wang X\\***, Yu X, et al. Fedstg: Breaking through spatio-temporal data silos with federated graph learning[C]//Companion Proceedings of the ACM on Web Conference 2025. 2025: 1534-1538. [CCF-A Short, 通讯作者]"
+  },
+  {
+    "citation": "Zhang C, Hu H, Zhou Y, **Wang X\\***, Liu S. HIFAS: A Hybrid Interactive FPS Agent System for Large Game Maps[J]. IEEE Transactions on Games, 2025. [JCR二区, IF=2.8, 通讯作者]"
+  },
+  {
+    "citation": "Zhang Y, **Wang X\\***, Yu X, et al. Drawing informative gradients from sources: A one-stage transfer learning framework for cross-city spatiotemporal forecasting[C]//Proceedings of the AAAI Conference on Artificial Intelligence. 2025, 39(1): 1147-1155. [CCF-A, oral, 通讯作者]"
+  },
+  {
+    "citation": "Zhang Y, Yu X, **Wang X\\***, et al. COFlownet: Conservative constraints on flows enable high-quality candidate generation[C]//The Thirteenth International Conference on Learning Representations. 2025. [清华-A, 通讯作者]"
+  },
+  {
+    "citation": "Zhang Y, **Wang X\\***, Sun Z, et al. Meta Koopman decomposition for time series forecasting under temporal distribution shifts[J]. Advanced Engineering Informatics, 2024, 62: 102840. [JCR一区, IF=9.9, 通讯作者]"
+  },
+  {
+    "citation": "Zhang Y, **Wang X\\***, Wang P, et al. Modeling spatio-temporal mobility across data silos via personalized federated learning[J]. IEEE Transactions on Mobile Computing, 2024, 23(12): 15289-15306. [CCF-A, IF=9.2, 通讯作者]"
+  },
+  {
+    "citation": "Zhou Z, Shi J, Zhang H, Chen Q, **Wang X\\***, Chen H, Wang Y. CreST: A credible spatiotemporal learning framework for uncertainty-aware traffic forecasting[C]//Proceedings of the 17th ACM International Conference on Web Search and Data Mining. 2024: 985-993. [CCF-B, 通讯作者]"
+  }
+]
