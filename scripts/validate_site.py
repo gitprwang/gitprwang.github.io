@@ -72,7 +72,7 @@ def validate_publications(html):
     source = Path(__file__).resolve().parents[1] / '_data/publications.json'
     citations = [entry['citation'] for entry in json.loads(source.read_text(encoding='utf-8'))]
     expected = [' '.join(text.replace('**', '').replace('\\*', '*').split()) for text in citations]
-    bold = [text.replace('\\*', '*') for citation in citations for text in re.findall(r'\*\*(.+?)\*\*', citation)]
+    bold = [text.replace('\\*', '*') for citation in citations for text in re.findall(r'\*\*(.+?)(?<!\\)\*\*', citation)]
     actual = Publications()
     actual.feed(html)
     if not expected or actual.citations != expected:
