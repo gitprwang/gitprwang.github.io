@@ -118,7 +118,9 @@ def validate(directory, target):
             raise ValueError('Missing anchor: {}'.format(link))
     manifest = json.loads((directory / 'images/site.webmanifest').read_text(encoding='utf-8'))
     for icon in manifest.get('icons', []):
-        if not (directory / 'images' / icon['src']).is_file():
+        url = urlsplit(icon['src'])
+        icon_file = (directory / 'images' / unquote(url.path)).resolve()
+        if url.scheme or url.netloc or directory not in icon_file.parents or not icon_file.is_file():
             raise ValueError('Missing manifest icon: {}'.format(icon['src']))
     sitemap = (directory / 'sitemap.xml').read_text(encoding='utf-8')
     if expected not in sitemap:
