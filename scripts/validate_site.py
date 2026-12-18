@@ -40,6 +40,7 @@ class Publications(HTMLParser):
         self.inside = False
         self.item = None
         self.strong = None
+        self.link_href = None
         self.citations = []
         self.emphasis = []
 
@@ -50,6 +51,10 @@ class Publications(HTMLParser):
             self.item = []
         if self.item is not None and tag == 'strong':
             self.strong = []
+        if self.item is not None and tag == 'a':
+            # Compare the linked title and its destination with the Markdown citation.
+            self.item.append('[')
+            self.link_href = dict(attrs).get('href', '')
 
     def handle_data(self, data):
         if self.item is not None:
@@ -58,6 +63,9 @@ class Publications(HTMLParser):
             self.strong.append(data)
 
     def handle_endtag(self, tag):
+        if tag == 'a' and self.link_href is not None:
+            self.item.append(f']({self.link_href})')
+            self.link_href = None
         if tag == 'strong' and self.strong is not None:
             self.emphasis.append(''.join(self.strong))
             self.strong = None
